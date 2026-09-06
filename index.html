@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Karun Ashok Kumar | Robotics Portfolio</title>
+  <style>
+    /* --- Reset & Base Styles --- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+      background: #f8f8f8;
+      color: #1a1a1a;
+      line-height: 1.6;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 2rem 2rem 3rem;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+      border-radius: 8px;
+    }
+
+    /* --- Header --- */
+    .header {
+      border-bottom: 3px solid #cc0000;
+      padding-bottom: 1.5rem;
+      margin-bottom: 2.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .header h1 {
+      font-size: 2.6rem;
+      font-weight: 600;
+      letter-spacing: -0.5px;
+      color: #111;
+    }
+
+    .header h1 span {
+      color: #cc0000;
+    }
+
+    .header .subhead {
+      font-size: 1.2rem;
+      font-weight: 300;
+      color: #444;
+      margin-top: 0.2rem;
+    }
+
+    .header .tagline {
+      font-size: 1rem;
+      color: #666;
+      margin-top: 0.3rem;
+      border-left: 4px solid #cc0000;
+      padding-left: 1rem;
+    }
+
+    .contact-links {
+      text-align: right;
+    }
+
+    .contact-links a {
+      color: #1a1a1a;
+      text-decoration: none;
+      font-weight: 500;
+      margin-left: 1.2rem;
+      font-size: 0.95rem;
+      border-bottom: 2px solid transparent;
+      transition: border-color 0.2s;
+    }
+
+    .contact-links a:hover {
+      border-bottom-color: #cc0000;
+      color: #cc0000;
+    }
+
+    /* --- Section Titles --- */
+    .section-title {
+      font-size: 1.8rem;
+      font-weight: 600;
+      margin: 3rem 0 1.8rem 0;
+      padding-bottom: 0.3rem;
+      border-bottom: 2px solid #eee;
+      color: #111;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .section-title .accent {
+      display: inline-block;
+      width: 8px;
+      height: 30px;
+      background: #cc0000;
+      border-radius: 4px;
+    }
+
+    /* --- Project Grid (Gallery Style) --- */
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 2rem;
+    }
+
+    .project-card {
+      background: #ffffff;
+      border: 1px solid #e6e6e6;
+      border-radius: 10px;
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+      border-color: #cc0000;
+    }
+
+    .project-media {
+      width: 100%;
+      background: #f0f0f0;
+      aspect-ratio: 16 / 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      color: #888;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .project-media img,
+    .project-media video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* fallback text when no media */
+    .project-media .placeholder {
+      background: #eaeaea;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #777;
+      font-style: italic;
+    }
+
+    .project-body {
+      padding: 1.2rem 1.5rem 1.8rem;
+    }
+
+    .project-body h3 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+      color: #111;
+    }
+
+    .project-body .project-meta {
+      font-size: 0.85rem;
+      color: #cc0000;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+      margin-bottom: 0.6rem;
+      text-transform: uppercase;
+    }
+
+    .project-body p {
+      font-size: 0.95rem;
+      color: #333;
+      line-height: 1.5;
+    }
+
+    .project-body .project-links {
+      margin-top: 1rem;
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .project-body .project-links a {
+      color: #cc0000;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.9rem;
+      border-bottom: 1px dotted transparent;
+      transition: border-color 0.2s;
+    }
+
+    .project-body .project-links a:hover {
+      border-bottom-color: #cc0000;
+    }
+
+    /* --- Responsive tweaks --- */
+    @media (max-width: 700px) {
+      .header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.8rem;
+      }
+
+      .contact-links {
+        text-align: left;
+        margin-top: 0.5rem;
+      }
+
+      .contact-links a {
+        margin-left: 0;
+        margin-right: 1.2rem;
+      }
+
+      .project-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* small extra */
+    .footer-note {
+      margin-top: 3.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #eee;
+      font-size: 0.9rem;
+      color: #777;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- ========== HEADER ========== -->
+  <header class="header">
+    <div>
+      <h1>Karun <span>Ashok</span> Kumar</h1>
+      <div class="subhead">Full‑Stack Robotics Engineer</div>
+      <div class="tagline">UAV · GNC · RL · ROS 2 · Sim‑to‑Real</div>
+    </div>
+    <div class="contact-links">
+      <a href="mailto:karunashok16@gmail.com">Email</a>
+      <a href="#" target="_blank">GitHub</a>
+      <a href="#" target="_blank">LinkedIn</a>
+    </div>
+  </header>
+
+  <!-- ========== PROJECTS SECTION ========== -->
+  <h2 class="section-title"><span class="accent"></span> Project Gallery</h2>
+
+  <div class="project-grid">
+
+    <!-- 1. RL Target Tracking -->
+    <div class="project-card">
+      <div class="project-media">
+        <!-- Replace src with your image or video -->
+        <img src="https://placehold.co/600x400/eeeeee/888888?text=RL+Target+Tracking" alt="RL Target Tracking">
+        <!-- for video: <video src="your-video.mp4" muted loop autoplay playsinline></video> -->
+      </div>
+      <div class="project-body">
+        <h3>RL‑Based Target Tracking</h3>
+        <div class="project-meta">Isaac Lab · Sim‑to‑Real · 2026</div>
+        <p>Deep reinforcement learning policy for autonomous visual target search and tracking, deployed on a small drone with successful sim‑to‑real transfer.</p>
+        <div class="project-links">
+          <a href="#">Demo</a>
+          <a href="#">Code</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. F1 Tenth Autonomous Racing -->
+    <div class="project-card">
+      <div class="project-media">
+        <img src="https://placehold.co/600x400/eeeeee/888888?text=F1Tenth+Racing" alt="F1Tenth Racing">
+      </div>
+      <div class="project-body">
+        <h3>F1 Tenth Autonomous Racing</h3>
+        <div class="project-meta">SLAM · High‑speed planning · 2026</div>
+        <p>Complete solo development of an F1Tenth autonomous racecar, including SLAM, state estimation, and reactive high‑speed planning & control.</p>
+        <div class="project-links">
+          <a href="#">Video</a>
+          <a href="#">Code</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Autonomous VTOL Drone -->
+    <div class="project-card">
+      <div class="project-media">
+        <img src="https://placehold.co/600x400/eeeeee/888888?text=VTOL+Drone" alt="VTOL Drone">
+      </div>
+      <div class="project-body">
+        <h3>Autonomous VTOL Drone</h3>
+        <div class="project-meta">UAS Challenge 2025 · PX4</div>
+        <p>Tri‑copter fixed‑wing VTOL with tilt motors. Responsible for autonomous navigation software and control algorithms for stable flight.</p>
+        <div class="project-links">
+          <a href="#">Team Page</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. Cooperative Aerial Manipulation -->
+    <div class="project-card">
+      <div class="project-media">
+        <img src="https://placehold.co/600x400/eeeeee/888888?text=Cooperative+UAVs" alt="Cooperative UAVs">
+      </div>
+      <div class="project-body">
+        <h3>Cooperative Aerial Manipulation</h3>
+        <div class="project-meta">Trajectory optimization · 2024</div>
+        <p>Trajectory optimization for two UAVs co‑carrying a suspended payload — from simulation to real flight tests.</p>
+        <div class="project-links">
+          <a href="#">Report</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. Heterogeneous LiDAR Mapping -->
+    <div class="project-card">
+      <div class="project-media">
+        <img src="https://placehold.co/600x400/eeeeee/888888?text=UAV+UGV+Mapping" alt="UAV UGV Mapping">
+      </div>
+      <div class="project-body">
+        <h3>Heterogeneous LiDAR Mapping</h3>
+        <div class="project-meta">UAV · UGV · 2024</div>
+        <p>Collaborative LiDAR‑based mapping using a UAV and UGV pair with semi‑autonomous coordination. 1st place at SRM Project Expo'24.</p>
+        <div class="project-links">
+          <a href="#">Project Expo</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. Flight Controller (STM32) -->
+    <div class="project-card">
+      <div class="project-media">
+        <img src="https://placehold.co/600x400/eeeeee/888888?text=STM32+FC" alt="STM32 Flight Controller">
+      </div>
+      <div class="project-body">
+        <h3>STM32 Flight Controller</h3>
+        <div class="project-meta">Embedded · PCB Design · 2022</div>
+        <p>Custom STM32‑based flight controller for a quadcopter, including PCB design and C++ firmware for reliable performance.</p>
+        <div class="project-links">
+          <a href="#">GitHub</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7. Thrust Vector Control (Lunar Lander) -->
+    <div class="project-card">
+      <div class="project-media">
+        <img src="https://placehold.co/600x400/eeeeee/888888?text=Thrust+Vector" alt="Thrust Vector Control">
+      </div>
+      <div class="project-body">
+        <h3>Thrust Vector Control</h3>
+        <div class="project-meta">Apollo‑inspired · 2022</div>
+        <p>Lunar Lander model with thrust vector control using two servos and a 3D‑printed thruster. On‑board IMU corrects orientation in real time.</p>
+        <div class="project-links">
+          <a href="#">Demo</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 8. Differential Drive Robot -->
+    <div class="project-card">
+      <div class="project-media">
+        <img src="https://placehold.co/600x400/eeeeee/888888?text=Differential+Drive" alt="Differential Drive Robot">
+      </div>
+      <div class="project-body">
+        <h3>Differential Drive Robot</h3>
+        <div class="project-meta">ROS · Gazebo · 2022</div>
+        <p>Robot platform for studying kinematics, dead reckoning, and waypoint navigation using ROS, Gazebo, Raspberry Pi, and Arduino Mega.</p>
+        <div class="project-links">
+          <a href="#">Code</a>
+        </div>
+      </div>
+    </div>
+
+  </div> <!-- /project-grid -->
+
+  <!-- ========== ACCOMPLISHMENTS SNIPPET ========== -->
+  <h2 class="section-title" style="margin-top: 3.5rem;"><span class="accent"></span> Highlights</h2>
+
+  <div style="display: flex; flex-wrap: wrap; gap: 1.2rem; background: #fafafa; padding: 1.5rem; border-radius: 10px; border-left: 6px solid #cc0000;">
+    <div style="flex: 1; min-width: 180px;">
+      <strong style="color: #cc0000;">🥈 2nd Place</strong><br>
+      Europe Embodied Hackathon 2026 · Munich<br>
+      <span style="font-size: 0.9rem; color: #444;">RL drone racing stack · €1000 prize</span>
+    </div>
+    <div style="flex: 1; min-width: 180px;">
+      <strong style="color: #cc0000;">🇪🇺 Erasmus+</strong><br>
+      Research internship at Neurobus, Paris<br>
+      <span style="font-size: 0.9rem; color: #444;">Event‑based GNC for aerial interception</span>
+    </div>
+    <div style="flex: 1; min-width: 180px;">
+      <strong style="color: #cc0000;">📄 Patent</strong><br>
+      Health Monitoring Face Mask<br>
+      <span style="font-size: 0.9rem; color: #444;">Application no: 202341012448</span>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    Karun Ashok Kumar · <a href="mailto:karunashok16@gmail.com" style="color: #cc0000; text-decoration: none;">karunashok16@gmail.com</a> · +31 657554533
+  </div>
+
+</div> <!-- /container -->
+
+</body>
+</html>
